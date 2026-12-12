@@ -1,0 +1,37 @@
+OPTIONAL 75A-85A TPU ERGONOMIC COMFORT PADS (PRINT & INSTALL GUIDE)
+====================================================================
+
+1. What These 4 Pads Do:
+   Each Engcon grip (Left and Right) has two 1.5 mm deep recessed pockets
+   with matching seam-clamp pockets and 3.2 mm pull-through retention holes:
+   - grip_tpu_palm_pad_left / _right:   Back palm swell (Z = 32..92 mm, 4x seam tabs + 3x mushroom nipples)
+   - grip_tpu_finger_pad_left / _right: Front middle/ring finger wrap (Z = 54..83 mm, 2x seam tabs + 2x mushroom nipples)
+   Each 1.9 mm thick soft pad sits +0.4 mm proud of the rigid ASA/PETG-CF grip shell
+   for a plush, non-slip industrial grip with zero glue required.
+
+2. Recommended TPU Print Settings (75A-85A Soft Shore Hardness):
+   - Filament:   75A-85A TPU (e.g., Recreus Filaflex 70A/82A or 85A TPU; 95A also fits firmly).
+   - Orientation: Orient each pad with the HIDDEN INSIDE FACE DOWN (nipples/tabs toward
+                 the build plate) and the curved palm/finger outer face UP so the skin-contact
+                 surface stays ultra-smooth with zero support scars.
+   - Supports:   Use organic/tree supports on the underside or a dissimilar/breakaway
+                 support interface on multi-tool/U1 printers (e.g., PETG/PLA interface
+                 for clean peel-off under the curved inner pocket).
+   - Perimeters / Infill: 2-3 walls, 20-30% gyroid infill (keeps pads soft and compliant),
+                 slow print speed (20-30 mm/s), zero retraction or <= 0.6 mm direct-drive.
+
+3. Alternatives (No Soft TPU on Hand?):
+   - Print the same 4 files as contrasting rigid ASA or PETG accent inserts
+     (use 98% X/Y scale or light sanding on tabs if printing in rigid plastic).
+   - Or skip the pads and enable 0.15 mm fuzzy skin on the rigid grip shell
+     (mask out the recessed pockets, seam faces, and screw/roller bores).
+
+4. Glue-Free Snap & Clamp Installation (Do Before Bolting Grip Halves Shut):
+   Step 1: Seat each pad into its matching 1.5 mm deep grip pocket from the outside.
+   Step 2: Pull or pop the beveled 4.4 mm mushroom retention nipples cleanly through
+           the 3.2 mm shell holes from the outside (a blunt toothpick or tweezers
+           inside the hollow cavity helps seat each nose cone until it pops flush).
+   Step 3: Tuck the 1.0 mm thick side retention tabs into the 1.1 mm parting-seam
+           pockets on each grip half.
+   Step 4: Bolt grip_*_front and grip_*_back together with the 4x M3 clamshell
+           screws — the parting seam mechanically clamps every tab with zero glue.

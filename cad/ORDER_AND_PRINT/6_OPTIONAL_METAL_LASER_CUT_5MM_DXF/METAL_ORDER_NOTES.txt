@@ -1,0 +1,35 @@
+OPTIONAL METAL CNC / LASER-CUT UPGRADE GUIDE (5.0 mm Plate DXF + STEP Files)
+============================================================================
+
+1. 100% Optional Future Upgrade:
+   You do NOT need to order these metal parts to build or enjoy the cockpit.
+   The 3201PA-F SLS Nylon cams and arms in Folder 1 already ride
+   smoothly on hardened steel 625-2RS rolling ball bearings.
+
+2. How to Order (JLCCNC / SendCutSend / LaserBoost):
+   - JLCCNC (3D + 2D CNC Machining):
+       Each .dxf now has an exact matching 5.0 mm single-solid .step file.
+       Drag BOTH the .step and .dxf together for each part when ordering CNC
+       on JLCCNC (e.g., cam_soft_center_5mm_QTY4.step + .dxf).
+   - 2D Laser-Cut Shops (SendCutSend / LaserBoost):
+       Upload only the .dxf files (1:1 millimeter DXF units, 5.0 mm plate).
+   - Material:  304 or 316 Stainless Steel (heaviest feel) OR 6061-T6 Aluminum
+   - Thickness: 5.0 mm plate
+   - Quantity:  4 of each part per complete dual-stick cockpit set
+                (2 axes per gimbal x 2 joysticks = 4 per part; baked into _QTY4)
+   - Magnetic Safety: All metal cam/arm parts sit at least 42.88 mm away from
+                every MT6701 magnet, easily clearing the 15.0 mm keepout zone.
+
+3. File-by-File Fitment Notes:
+   - cam_soft_center_5mm_QTY4 (.step + .dxf):
+       Direct drop-in replacement for the printed cam_soft_center_QTY4 part.
+       Uses the exact same outer track profile and keyed 18.45 mm D-bore.
+   - cam_linear_nocenter_5mm_QTY4 (.step + .dxf):
+       Direct drop-in replacement for the printed cam_linear_nocenter_QTY4 part.
+   - cam_arm_5mm_QTY4 (.step + .dxf):
+       Flat 5.0 mm plate with zero raised plastic boss. At the spring anchor
+       hole (X = 46.0 mm), the metal version uses a 4.4 mm through-hole for a
+       standard M4 bolt + M4 nyloc nut (no brass heat-set insert needed in metal).
+       IMPORTANT: Place 1x standard M5 x 1.0 mm flat washer between the
+       metal cam arm and the 625-2RS follower bearing to replace the 1.0 mm
+       raised spacer boss on the 3D-printed cam_arm_QTY4.

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "author": "heavy-sim-cockpit",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "flashSize": "8",
+        "psramSize": "8",
+        "psramType": "octal"
+      }
+    },
+    {
+      "type": "chip-mt6701",
+      "id": "mt_x",
+      "top": -40,
+      "left": -220,
+      "attrs": {
+        "angleDeg": "180",
+        "magStatus": "0"
+      }
+    },
+    {
+      "type": "chip-mt6701",
+      "id": "mt_y",
+      "top": 120,
+      "left": -220,
+      "attrs": {
+        "angleDeg": "180",
+        "magStatus": "0"
+      }
+    },
+    {
+      "type": "chip-pcf8574",
+      "id": "pcf_grip",
+      "top": 10,
+      "left": 190,
+      "attrs": {
+        "address": "32"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_sda",
+      "top": -60,
+      "left": 190,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_scl",
+      "top": -35,
+      "left": 190,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_cfg",
+      "top": -110,
+      "left": -120,
+      "attrs": {
+        "color": "red",
+        "label": "CONFIG / PAIR (GPIO21)"
+      }
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb_status",
+      "top": -110,
+      "left": 20,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "" ],
+    [ "esp:RX", "$serialMonitor:TX", "" ],
+    [ "esp:21", "btn_cfg:1.l", "orange", [ "h0" ] ],
+    [ "btn_cfg:2.l", "esp:GND.3", "black", [ "h0" ] ],
+    [ "esp:48", "rgb_status:DIN", "gold", [ "h0" ] ],
+    [ "rgb_status:VDD", "esp:5V", "red", [ "h0" ] ],
+    [ "rgb_status:VSS", "esp:GND.3", "black", [ "h0" ] ],
+    [ "mt_x:VCC", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "mt_x:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "mt_x:SCK", "esp:12", "cyan", [ "h0" ] ],
+    [ "mt_x:MISO", "esp:13", "green", [ "h0" ] ],
+    [ "mt_x:CS", "esp:10", "orange", [ "h0" ] ],
+    [ "mt_y:VCC", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "mt_y:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "mt_y:SCK", "esp:12", "cyan", [ "h0" ] ],
+    [ "mt_y:MISO", "esp:13", "green", [ "h0" ] ],
+    [ "mt_y:CS", "esp:9", "yellow", [ "h0" ] ],
+    [ "pcf_grip:VCC", "esp:3V3.2", "red", [ "h0" ] ],
+    [ "pcf_grip:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "pcf_grip:SDA", "esp:17", "blue", [ "h0" ] ],
+    [ "pcf_grip:SCL", "esp:18", "purple", [ "h0" ] ],
+    [ "r_sda:1", "esp:3V3.2", "red", [ "h0" ] ],
+    [ "r_sda:2", "esp:17", "blue", [ "h0" ] ],
+    [ "r_scl:1", "esp:3V3.2", "red", [ "h0" ] ],
+    [ "r_scl:2", "esp:18", "purple", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
