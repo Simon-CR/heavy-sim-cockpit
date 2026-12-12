@@ -433,19 +433,24 @@ def console_rear_io_plate() -> bd.Part:
             bd.RectangleRounded(216.0, 42.0, 3.0)
         bd.extrude(amount=2.0)
 
+        # Recessed inner pocket (Y=+67.0..+70.0) leaving 2.0 mm local wall for 90-deg USB-C pigtails
+        with bd.BuildSketch(bd.Plane(origin=(0.0, y_wall_in - 0.2, bz_c), z_dir=(0, 1, 0), x_dir=(1, 0, 0))):
+            bd.RectangleRounded(185.0, 28.0, 2.0)
+        bd.extrude(amount=3.2, mode=bd.Mode.SUBTRACT)
+
         # 4x M3 mounting clearance holes at (+/-103.0, Z=13.0 & 35.0)
         for bx in (-P.CONSOLE_IO_MOUNT_X, P.CONSOLE_IO_MOUNT_X):
             for bz in P.CONSOLE_IO_MOUNT_ZS:
                 with bd.Locations(bd.Plane(origin=(bx, y_wall_out - 0.5, bz), z_dir=(0, 1, 0), x_dir=(1, 0, 0))):
                     bd.Cylinder(radius=P.M3_CLEAR_D / 2.0, height=3.0, mode=bd.Mode.SUBTRACT, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
 
-        # 4x symmetrical USB-C bulkheads + engraved bold Arial labels
+        # 4x symmetrical USB-C bulkheads (28.0 mm M3 pitch) + engraved bold Arial labels
         for lx, label in IO_PLATE_PORTS:
             with bd.BuildSketch(bd.Plane(origin=(lx, y_wall_in - 0.5, 18.0), z_dir=(0, 1, 0), x_dir=(1, 0, 0))):
                 bd.RectangleRounded(13.0, 7.5, 2.5)
             bd.extrude(amount=6.0, mode=bd.Mode.SUBTRACT)
 
-            for dx in (-11.0, 11.0):
+            for dx in (-14.0, 14.0):
                 with bd.Locations(bd.Plane(origin=(lx + dx, y_wall_in - 0.5, 18.0), z_dir=(0, 1, 0), x_dir=(1, 0, 0))):
                     bd.Cylinder(radius=P.M3_CLEAR_D / 2.0, height=6.0, mode=bd.Mode.SUBTRACT, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
 

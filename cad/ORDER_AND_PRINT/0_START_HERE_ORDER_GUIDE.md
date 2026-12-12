@@ -63,7 +63,7 @@ Every CAD file is sorted strictly by **print process & material** into the 6 num
 | `usb_dongle_case_top` | Folder 3 (Home Enclosures PETG/ASA) | 1 | Home FDM PETG / ASA | 1.92 | 1.92 | 23.4 x 28.9 x 6.5 |
 | `usb_dongle_case_bottom` | Folder 3 (Home Enclosures PETG/ASA) | 1 | Home FDM PETG / ASA | 2.11 | 2.11 | 23.4 x 28.9 x 6.2 |
 | `console_housing` | Folder 3 (Home Enclosures PETG/ASA) | 1 | Home FDM PETG / ASA | 476.20 | 476.20 | 324.0 x 140.0 x 94.6 |
-| `console_rear_io_plate` | Folder 3 (Home Enclosures PETG/ASA) | 1 | Home FDM PETG / ASA | 36.55 | 36.55 | 216.0 x 5.0 x 42.0 |
+| `console_rear_io_plate` | Folder 3 (Home Enclosures PETG/ASA) | 1 | Home FDM PETG / ASA | 22.33 | 22.33 | 216.0 x 5.0 x 42.0 |
 | `console_faceplate_center` | Folder 3 (Home Enclosures PETG/ASA) | 1 | Home FDM PETG / ASA | 42.20 | 42.20 | 195.0 x 113.0 x 2.0 |
 | `console_faceplate_left` | Folder 3 (Home Enclosures PETG/ASA) | 1 | Home FDM PETG / ASA | 16.79 | 16.79 | 50.0 x 132.0 x 34.0 |
 | `console_faceplate_right` | Folder 3 (Home Enclosures PETG/ASA) | 1 | Home FDM PETG / ASA | 12.08 | 12.08 | 50.0 x 132.0 x 2.0 |
@@ -84,7 +84,7 @@ Every CAD file is sorted strictly by **print process & material** into the 6 num
 - **Folder 1 SLS Core (`1_JLCPCB_SLS_NYLON_3201PA-F_REQUIRED_10_FILES/`):** `203.70 cm3`
 - **Folder 2 Smooth Knobs (`2_JLCPCB_SLA_RESIN_OR_HOME_SMOOTH_KNOBS_4_FILES/`):** `24.22 cm3`
 - **Folder 3 Home Grips (`3_PRINT_AT_HOME_RIGID_ASA_OR_PETG-CF/Grips_ASA_or_PETG-CF_4_Files/`):** `219.80 cm3`
-- **Folder 3 Home Enclosures (`3_PRINT_AT_HOME_RIGID_ASA_OR_PETG-CF/Housings_and_Console_Batch_1..2/`):** `1787.34 cm3`
-- **Folder 3 Rigid Total (Grips + Enclosures):** `2007.14 cm3`
+- **Folder 3 Home Enclosures (`3_PRINT_AT_HOME_RIGID_ASA_OR_PETG-CF/Housings_and_Console_Batch_1..2/`):** `1773.12 cm3`
+- **Folder 3 Rigid Total (Grips + Enclosures):** `1992.92 cm3`
 - **Folder 4 75A TPU Pads (`4_PRINT_AT_HOME_SOFT_75A_TPU_COMFORT_PADS/`):** `23.02 cm3`
 - **Folder 5 Fit Tests (`5_PRINT_AT_HOME_FIRST_FIT_TESTS/`):** `155.56 cm3`
