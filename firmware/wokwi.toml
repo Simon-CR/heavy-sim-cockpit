@@ -1,0 +1,12 @@
+[wokwi]
+version = 1
+firmware = ".pio/build/unit_console/firmware.bin"
+elf = ".pio/build/unit_console/firmware.elf"
+
+[[chip]]
+name = "mt6701"
+binary = "wokwi_chips/mt6701.chip.wasm"
+
+[[chip]]
+name = "pcf8574"
+binary = "wokwi_chips/pcf8574.chip.wasm"

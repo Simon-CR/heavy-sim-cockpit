@@ -1,0 +1,29 @@
+{
+  "name": "MT6701CT-STD",
+  "author": "heavy-sim-cockpit",
+  "pins": [
+    "VCC",
+    "GND",
+    "SCK",
+    "MISO",
+    "CS"
+  ],
+  "controls": [
+    {
+      "id": "angleDeg",
+      "label": "Shaft Angle (deg)",
+      "type": "range",
+      "min": 0,
+      "max": 360,
+      "step": 0.1
+    },
+    {
+      "id": "magStatus",
+      "label": "Magnet Field Status (0=OK, 1=Weak, 2=TooStrong)",
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 1
+    }
+  ]
+}

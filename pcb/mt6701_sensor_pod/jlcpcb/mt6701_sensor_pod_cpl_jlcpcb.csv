@@ -1,0 +1,6 @@
+Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+C1,100nF,C_0603_1608Metric,-4.2000mm,-6.2000mm,0.00,Top
+C2,1uF,C_0603_1608Metric,0.0000mm,-6.2000mm,0.00,Top
+J1,JST-GH 5P,JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal,0.0000mm,6.0000mm,180.00,Top
+R1,10k,R_0603_1608Metric,4.2000mm,-6.2000mm,0.00,Top
+U1,MT6701CT-STD,SOIC-8_3.9x4.9mm_P1.27mm,0.0000mm,0.0000mm,270.00,Top
