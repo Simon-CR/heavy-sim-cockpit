@@ -68,11 +68,21 @@ Commercial dual FarmSticks give you plastic ball-and-cup gimbals, dangling USB c
 
 | Directory | Contents |
 | :--- | :--- |
-| [`cad/`](cad/) | Parametric `build123d` Python source (`cad/src/`), `42/42` single-solid `.STEP` & watertight `.STL` parts, 9-gate DFM & kinematic verifier (`verify_assembly_fit.py`), process- and material-grouped print/order folders (`cad/ORDER_AND_PRINT/` Folders 1–6, `0_START_HERE_ORDER_GUIDE.md`), optional 5 mm metal `.DXF` & `75A` TPU comfort-pad exports, and renders |
+| [`cad/`](cad/) | Parametric `build123d` Python source (`cad/src/`), `42/42` single-solid `.STEP` & watertight `.STL` parts, 9-gate DFM & kinematic verifier (`verify_assembly_fit.py`), process- and material-grouped print/order folders (`cad/ORDER_AND_PRINT/` Folders 1–6, `0_START_HERE_ORDER_GUIDE.md`), slicer-verified multi-plate `.3mf` projects in `cad/PRINT_PLATES/` (`H3C` 11-plate + `U1` 3-plate), optional 5 mm metal `.DXF` & `75A` TPU comfort-pad exports, and renders |
 | [`pcb/`](pcb/) | KiCad 10 schematics, routed 2-layer PCBs, `46/46` hardware contract verifier (`verify_hardware_contract.py --strict`), zero-error ERC/DRC reports, SVGs, and JLCPCB Gerbers + LCSC BOM + CPL (`main_controller` 45 SMT, `mt6701_sensor_pod` 5 SMT, `grip_control_pcb` 17 SMT + 4 `HAPTIC` pads = 67 placements) |
 | [`firmware/`](firmware/) | 5-target PlatformIO ESP32-S3 firmware (`unit_left`, `unit_right`, `unit_console`, `console_display_7in`, optional `dongle_rx`), Wokwi console simulator (`diagram.json`, `wokwi.toml`, `49,152` verified frames), TinyUSB 3-interface composite HID, LVGL 7" cab UI, Web Configurator/OTA, and `28` native unit tests |
-| [`bom/`](bom/) | Complete 1-Set & 2-Set itemized [`BOM.csv`](bom/BOM.csv) and [`SOURCING.md`](bom/SOURCING.md) |
+| [`bom/`](bom/) | Complete 1-Set & 2-Set itemized [`BOM.csv`](bom/BOM.csv), 1-SKU-per-row formula-driven workbook [`HeavySim_Cockpit_BOM.xlsx`](bom/HeavySim_Cockpit_BOM.xlsx) + generator [`generate_bom_xlsx.py`](bom/generate_bom_xlsx.py) (with purchase tracking), [`SOURCING.md`](bom/SOURCING.md), and dotted-line `scr-table` procurement tracker (`/s/table/heavysim`, base `heavysim-cockpit`) |
 | [`docs/`](docs/) | [`ASSEMBLY_GUIDE.md`](docs/ASSEMBLY_GUIDE.md), [`WIRING_GUIDE.md`](docs/WIRING_GUIDE.md), [`SPEC_CONTRACT.md`](docs/SPEC_CONTRACT.md), and [`LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md) |
+
+---
+
+## Live BOM & Procurement (`scr-table` Dotted-Line Reference)
+
+This repository keeps a loose **dotted-line boundary** between versioned engineering files and live purchasing state:
+
+- **Git is the source of truth for design:** The private `scr-git` repo `heavy-sim-cockpit` (plus the GitHub mirror) tracks `cad/`, `cad/PRINT_PLATES/`, `pcb/`, `firmware/`, `docs/`, `bom/BOM.csv`, and the formula-driven workbook [`bom/HeavySim_Cockpit_BOM.xlsx`](bom/HeavySim_Cockpit_BOM.xlsx).
+- **`scr-table` tracks live procurement:** Base `heavysim-cockpit` (`base_07a4283ba0fe503c`) stores purchasing state across three tables—`bom-parts` (`71` 1-SKU rows, `57` baseline), `orders` (batch orders & invoice attachments), and `build-scenarios` (`6` presets)—cross-linked with `household-inventory`. The dedicated procurement UI at `/s/table/heavysim` provides purchase checkboxes, actual cost tracking, supplier URL health checks, and invoice uploads.
+- **Standalone & offline-safe:** Neither system hard-blocks the other if offline; cloning this repo alone remains completely usable via [`bom/HeavySim_Cockpit_BOM.xlsx`](bom/HeavySim_Cockpit_BOM.xlsx) and [`bom/BOM.csv`](bom/BOM.csv).
 
 ---
 
