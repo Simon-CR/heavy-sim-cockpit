@@ -1,0 +1,91 @@
+{
+  "board": "main_controller",
+  "board_w_mm": 70.0,
+  "board_h_mm": 50.0,
+  "pcb_thickness_mm": 1.6,
+  "rear_edge_y_kicad": -25.0,
+  "front_edge_y_kicad": 25.0,
+  "components": {
+    "J_USB": {
+      "x_kicad": 0.0,
+      "y_kicad": -21.85,
+      "angle_deg": 180.0,
+      "z_center_above_pcb_mm": 1.58,
+      "opening_w_mm": 11.5,
+      "opening_h_mm": 5.2,
+      "notes": "USB-C receptacle centered on rear edge (shell overhang 0.5mm past Y=-25.0)"
+    },
+    "SW_PWR": {
+      "x_kicad": 23.0,
+      "y_kicad": -22.5,
+      "angle_deg": 180.0,
+      "z_center_above_pcb_mm": 0.7,
+      "opening_w_mm": 9.5,
+      "opening_h_mm": 5.2,
+      "notes": "SPDT slide switch actuator facing -Y rear edge (slider overhang 0.35mm past Y=-25.0)"
+    },
+    "SW_CFG": {
+      "x_kicad": -14.5,
+      "y_kicad": -23.45,
+      "angle_deg": 180.0,
+      "z_center_above_pcb_mm": 0.675,
+      "opening_w_mm": 4.6,
+      "opening_h_mm": 4.6,
+      "notes": "EVQP7C01P right-angle tactile switch actuator facing -Y rear edge (tip at Y=-25.55)"
+    },
+    "D_RGB": {
+      "x_kicad": 14.5,
+      "y_kicad": -20.8,
+      "angle_deg": 0.0,
+      "z_center_above_pcb_mm": 0.785,
+      "opening_w_mm": 4.0,
+      "opening_h_mm": 4.0,
+      "notes": "SK6812-B (WS2812B-compatible, zero MSL-5 baking) top-emitting status LED behind light-pipe window"
+    },
+    "U1": {
+      "x_kicad": 0.0,
+      "y_kicad": 12.25,
+      "angle_deg": 180.0,
+      "z_center_above_pcb_mm": 1.55,
+      "opening_w_mm": 18.0,
+      "opening_h_mm": 25.5,
+      "notes": "ESP32-S3-WROOM-1-N8R8 module; PCB antenna overhanging/inside +Y keepout (Y>=18.8)"
+    },
+    "H1": {
+      "x_kicad": -31.0,
+      "y_kicad": -21.0,
+      "angle_deg": 0.0,
+      "z_center_above_pcb_mm": 0.0,
+      "opening_w_mm": 3.2,
+      "opening_h_mm": 3.2,
+      "notes": "M3 mounting hole bottom-left"
+    },
+    "H2": {
+      "x_kicad": 31.0,
+      "y_kicad": -21.0,
+      "angle_deg": 0.0,
+      "z_center_above_pcb_mm": 0.0,
+      "opening_w_mm": 3.2,
+      "opening_h_mm": 3.2,
+      "notes": "M3 mounting hole bottom-right"
+    },
+    "H3": {
+      "x_kicad": -31.0,
+      "y_kicad": 21.0,
+      "angle_deg": 0.0,
+      "z_center_above_pcb_mm": 0.0,
+      "opening_w_mm": 3.2,
+      "opening_h_mm": 3.2,
+      "notes": "M3 mounting hole top-left"
+    },
+    "H4": {
+      "x_kicad": 31.0,
+      "y_kicad": 21.0,
+      "angle_deg": 0.0,
+      "z_center_above_pcb_mm": 0.0,
+      "opening_w_mm": 3.2,
+      "opening_h_mm": 3.2,
+      "notes": "M3 mounting hole top-right"
+    }
+  }
+}

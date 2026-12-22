@@ -1,0 +1,92 @@
+* heavy-sim-cockpit main_controller Power Path & Load-Sharing SPICE Netlist
+* Matches pcb/scripts/generate_all.py build_main_controller() component values & nets.
+*
+* Nodes:
+*   VBUS     : USB-C 5V input (5V -> 0V unplug @ 30 ms, replug @ 60 ms)
+*   VBAT     : Li-Ion 1S cell (3.9 V nominal)
+*   V_SYS    : Load-sharing OR'ed power rail (D_USB cathode + Q_LS source)
+*   V_SW     : Switched system rail strictly AFTER SW_PWR (MSK12C02)
+*   VBAT_ADC : 100k / 100k battery divider output to ESP32-S3 GPIO1
+*   P3V3     : +3V3 regulated rail from U_LDO (AP2112K-3.3)
+*   EN       : ESP32-S3 CHIP_PU / EN pin RC reset delay (10k / 1uF, tau = 10 ms)
+
+.param V_USB_HI=5.0
+.param V_BAT_NOM=3.9
+.param R_SW_STATE=0.02
+
+* Input sources
+V_VBUS VBUS 0 PWL(0 {V_USB_HI} 30m {V_USB_HI} 30.05m 0.0 60m 0.0 60.05m {V_USB_HI} 80m {V_USB_HI})
+V_BAT  VBAT 0 DC {V_BAT_NOM}
+
+* USB-C decoupling & Q_LS gate pull-down
+C_ESD    VBUS 0 100n
+C_CHG_IN VBUS 0 10u
+R_GATE   VBUS 0 22k
+C_BAT    VBAT 0 10u
+
+* SS34 Schottky diode: Anode=VBUS (pin 2), Cathode=V_SYS (pin 1)
+D_USB VBUS V_SYS D_SS34
+.model D_SS34 D(IS=250n N=0.95 RS=0.050 BV=40 IBV=0.5m CJO=220p VJ=0.45 M=0.45 TT=5n)
+
+* AO3401A P-MOSFET load-sharing: Drain=VBAT (pin 3), Gate=VBUS (pin 1), Source/Bulk=V_SYS (pin 2)
+M_QLS VBAT VBUS V_SYS V_SYS Q_AO3401A L=1u W=1u
+.model Q_AO3401A PMOS(LEVEL=1 VTO=-0.90 KP=10.0 RD=0.01 RS=0.01 CBD=150p CBS=150p IS=1e-12)
+
+* SW_PWR (MSK12C02): connects V_SYS (pin 3) to V_SW (pin 2) when ON (0.02 ohm) or OFF (1e12 ohm)
+R_SW_PWR V_SYS V_SW {R_SW_STATE}
+
+* LDO input capacitor & 100k/100k battery ADC divider strictly AFTER SW_PWR
+C_LDO_IN V_SW 0 10u
+R_BAT1   V_SW VBAT_ADC 100k
+R_BAT2   VBAT_ADC 0 100k
+C_ADC    VBAT_ADC 0 100n
+
+* AP2112K-3.3 behavioral LDO subcircuit (600 mA limit, ~250 mV dropout @ 300 mA, 55 uA Iq)
+.subckt AP2112K_3V3 IN EN GND OUT
+B_IQ    IN GND I = 55u * 0.5 * (1 + tanh((V(EN,GND) - 1.2) / 0.05))
+R_DO    IN N_DROP 0.83
+B_TARG  N_TARG GND V = min(3.300 * 0.5 * (1 + tanh((V(EN,GND) - 1.2) / 0.05)), max(0, V(N_DROP,GND)))
+G_PASS  N_DROP OUT VALUE = { max(0, min(0.60, (V(N_TARG,GND) - V(OUT,GND)) * 10000)) }
+R_BLEED OUT GND 10MEG
+.ends AP2112K_3V3
+
+X_LDO V_SW V_SW 0 P3V3 AP2112K_3V3
+
+* +3V3 rail decoupling, PWR indicator LED, 300 mA ESP32-S3 peak load, and EN RC reset
+C_LDO_OUT1 P3V3 0 10u
+C_LDO_OUT2 P3V3 0 100n
+C_MCU1     P3V3 0 10u
+C_MCU2     P3V3 0 100n
+R_PWR      P3V3 PWR_LED_A 1k
+D_PWR      PWR_LED_A 0 D_LED_GRN
+.model D_LED_GRN D(IS=1e-18 N=1.8 RS=2.0)
+
+* Peak 300 mA ESP32-S3 Wi-Fi/ESP-NOW load on +3V3 (3.30 V / 11.0 ohm = 300.0 mA)
+R_LOAD_ESP32 P3V3 0 11.0
+
+* ESP32-S3 EN RC startup delay (R_EN = 10k, C_EN = 1uF -> tau = 10 ms)
+R_EN P3V3 EN 10k
+C_EN EN 0 1u
+
+.ic V(V_SYS)=4.64 V(V_SW)=4.64 V(P3V3)=0.0 V(EN)=0.0
+.tran 50u 80m uic
+
+.control
+run
+meas tran v_sys_usb     find V(V_SYS) at=25m
+meas tran i_bat_usb     find I(V_BAT) at=25m
+meas tran v_sys_min_sw  min  V(V_SYS) from=29m to=60m
+meas tran v_3v3_min_sw  min  V(P3V3)  from=25m to=60m
+meas tran v_3v3_usb     find V(P3V3)  at=25m
+meas tran v_3v3_bat     find V(P3V3)  at=45m
+meas tran t_3v3_99      when V(P3V3)=3.267 rise=1
+meas tran t_en_2v5      when V(EN)=2.500 rise=1
+echo "DONE_ON_STATE"
+alter R_SW_PWR 1e12
+alter V_VBUS dc 0
+op
+print V(V_SYS) V(V_SW) V(P3V3) V(VBAT_ADC) I(V_BAT)
+quit
+.endc
+
+.end

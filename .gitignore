@@ -1,0 +1,25 @@
+# Python & CAD virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PlatformIO build artifacts
+.pio/
+.vscode/
+
+# KiCad temporary/backup files
+*.bak
+*.bck
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
+_autosave-*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~

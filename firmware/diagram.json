@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "author": "heavy-sim-cockpit",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "flashSize": "8",
+        "psramSize": "8",
+        "psramType": "octal"
+      }
+    },
+    {
+      "type": "chip-pcf8574",
+      "id": "pcf_console",
+      "top": -110,
+      "left": 180,
+      "attrs": {
+        "address": "32"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_sda",
+      "top": -145,
+      "left": 60,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_scl",
+      "top": -125,
+      "left": 60,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_cfg",
+      "top": -90,
+      "left": -150,
+      "attrs": {
+        "color": "red",
+        "label": "CONFIG / OTA (GPIO21)"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_start",
+      "top": -180,
+      "left": 180,
+      "attrs": {
+        "color": "green",
+        "label": "START (PCF P1 / SW1)"
+      }
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb_status",
+      "top": -90,
+      "left": -30,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_throttle",
+      "top": 20,
+      "left": -190,
+      "attrs": {
+        "label": "Hand Throttle (GPIO2)"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_aux1",
+      "top": 130,
+      "left": -190,
+      "attrs": {
+        "label": "Aux Lever 1 (GPIO5)"
+      }
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "enc_cat",
+      "top": 60,
+      "left": 190,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "" ],
+    [ "esp:RX", "$serialMonitor:TX", "" ],
+    [ "esp:21", "btn_cfg:1.l", "orange", [ "h0" ] ],
+    [ "btn_cfg:2.l", "esp:GND.1", "black", [ "h0" ] ],
+    [ "esp:48", "rgb_status:DIN", "gold", [ "h0" ] ],
+    [ "rgb_status:VDD", "esp:5V", "red", [ "h0" ] ],
+    [ "rgb_status:VSS", "esp:GND.1", "black", [ "h0" ] ],
+    [ "pcf_console:VCC", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "pcf_console:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "pcf_console:SDA", "esp:17", "blue", [ "h0" ] ],
+    [ "pcf_console:SCL", "esp:18", "purple", [ "h0" ] ],
+    [ "r_sda:1", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "r_sda:2", "esp:17", "blue", [ "h0" ] ],
+    [ "r_scl:1", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "r_scl:2", "esp:18", "purple", [ "h0" ] ],
+    [ "btn_start:1.l", "pcf_console:P1", "green", [ "h0" ] ],
+    [ "btn_start:2.l", "esp:GND.1", "black", [ "h0" ] ],
+    [ "pot_throttle:VCC", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "pot_throttle:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "pot_throttle:SIG", "esp:2", "green", [ "h0" ] ],
+    [ "pot_aux1:VCC", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "pot_aux1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "pot_aux1:SIG", "esp:5", "blue", [ "h0" ] ],
+    [ "enc_cat:VCC", "esp:3V3.2", "red", [ "h0" ] ],
+    [ "enc_cat:GND", "esp:GND.3", "black", [ "h0" ] ],
+    [ "enc_cat:CLK", "esp:38", "cyan", [ "h0" ] ],
+    [ "enc_cat:DT", "esp:39", "teal", [ "h0" ] ],
+    [ "enc_cat:SW", "esp:40", "yellow", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
